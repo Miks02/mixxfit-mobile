@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+
+import 'package:mixxfit/app/router/app_router.dart';
 import 'package:mixxfit/shared/theme/app_theme.dart';
 
 void main() {
@@ -10,18 +12,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       title: 'MixxFit',
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,
-      home: Scaffold(
-        appBar: AppBar(
-          title: Text("MixxFit Begins!"),
-          centerTitle: true,
-          backgroundColor: Colors.amber,
-        ),
-      ),
+      routerConfig: appRouter,
     );
   }
 }
