@@ -13,6 +13,8 @@ abstract final class LoginFormFactory {
 }
 
 abstract final class RegisterFormFactory {
+  static const firstName = 'firstName';
+  static const lastName = 'lastName';
   static const email = 'email';
   static const password = 'password';
   static const confirmPassword = 'confirmPassword';
@@ -21,6 +23,8 @@ abstract final class RegisterFormFactory {
 
   static FormGroup create() => FormGroup(
     {
+      firstName: FormControl<String>(validators: [Validators.required]),
+      lastName: FormControl<String>(validators: [Validators.required]),
       email: FormControl<String>(
         validators: [Validators.required, Validators.email],
       ),

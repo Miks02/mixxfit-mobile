@@ -26,7 +26,6 @@ class AuthRepository {
     final response = await _dio.get<Map<String, dynamic>>("/auth/me");
 
     final data = AuthUser.fromJson(response.data!);
-
     return data;
   }
 
@@ -57,6 +56,8 @@ class AuthRepository {
   }
 
   Future<AuthResponse> register({
+    required String firstName,
+    required String lastName,
     required String email,
     required String password,
     required String confirmPassword,
@@ -64,6 +65,8 @@ class AuthRepository {
     final deviceInfo = await _deviceInfoService.get();
 
     final request = RegisterRequest(
+      firstName: firstName,
+      lastName: lastName,
       email: email,
       password: password,
       confirmPassword: confirmPassword,

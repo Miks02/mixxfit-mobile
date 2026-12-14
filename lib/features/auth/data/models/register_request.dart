@@ -7,6 +7,8 @@ part 'register_request.g.dart';
 @freezed
 abstract class RegisterRequest with _$RegisterRequest {
   const factory RegisterRequest({
+    required String firstName,
+    required String lastName,
     required String email,
     required String password,
     required String confirmPassword,

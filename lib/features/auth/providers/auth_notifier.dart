@@ -28,6 +28,8 @@ class AuthNotifier extends AsyncNotifier<AuthUser?> {
   }
 
   Future<void> register({
+    required String firstName,
+    required String lastName,
     required String email,
     required String password,
     required String confirmPassword,
@@ -35,6 +37,8 @@ class AuthNotifier extends AsyncNotifier<AuthUser?> {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() async {
       final response = await _repo.register(
+        lastName: lastName,
+        firstName: firstName,
         email: email,
         password: password,
         confirmPassword: confirmPassword,
