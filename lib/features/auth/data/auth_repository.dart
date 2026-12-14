@@ -4,6 +4,7 @@ import 'package:mixxfit/app/network/dio_provider.dart';
 import 'package:mixxfit/app/services/device_info_service.dart';
 import 'package:mixxfit/app/storage/token_storage.dart';
 import 'package:mixxfit/features/auth/data/models/auth_response.dart';
+import 'package:mixxfit/features/auth/data/models/auth_user.dart';
 import 'package:mixxfit/features/auth/data/models/login_request.dart';
 import 'package:mixxfit/features/auth/data/models/register_request.dart';
 import 'package:mixxfit/features/auth/data/models/tokens_response.dart';
@@ -21,10 +22,10 @@ class AuthRepository {
 
   Future<bool> hasSession() async => await _tokenStorage.hasValidSession();
 
-  Future<AuthResponse> getMe() async {
+  Future<AuthUser> getMe() async {
     final response = await _dio.get<Map<String, dynamic>>("/auth/me");
 
-    final data = AuthResponse.fromJson(response.data!);
+    final data = AuthUser.fromJson(response.data!);
 
     return data;
   }
