@@ -1,5 +1,9 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mixxfit/app/models/mobile_platform.dart';
 import 'package:mixxfit/app/router/app_routes.dart';
+import 'package:mixxfit/features/auth/data/models/login_request.dart';
+import 'package:mixxfit/features/auth/providers/auth_notifier.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 import 'package:mixxfit/features/auth/factories/auth_factories.dart';
@@ -10,14 +14,14 @@ import 'package:mixxfit/features/auth/widgets/forgot_password_button.dart';
 import 'package:mixxfit/features/auth/widgets/password_field.dart';
 import 'package:mixxfit/shared/theme/theme.dart';
 
-class LoginForm extends StatefulWidget {
+class LoginForm extends ConsumerStatefulWidget {
   const LoginForm({super.key});
 
   @override
-  State<LoginForm> createState() => _LoginFormState();
+  ConsumerState<ConsumerStatefulWidget> createState() => _LoginFormState();
 }
 
-class _LoginFormState extends State<LoginForm> {
+class _LoginFormState extends ConsumerState<LoginForm> {
   final _form = LoginFormFactory.create();
 
   @override
@@ -26,16 +30,34 @@ class _LoginFormState extends State<LoginForm> {
     super.dispose();
   }
 
-  void _submit() {
+  Future _submit() async {
     if (_form.invalid) {
       _form.markAllAsTouched();
       return;
     }
-    context.showAppSnackBar('Logged in.', type: AppSnackBarType.success);
+    final model = LoginRequest(
+      email: _form.control('email').value as String,
+      password: _form.control('password').value as String,
+      deviceName: "Honor 400 Pro",
+      platform: MobilePlatform.android,
+    );
+
+    await ref
+        .read(authProvider.notifier)
+        .login(email: model.email, password: model.password);
+
+    if (!mounted) return;
+
+    if (ref.read(authProvider).hasError) {
+      context.showAppSnackBar("Login has failed", type: AppSnackBarType.error);
+    } else {
+      context.showAppSnackBar("Welcome!", type: AppSnackBarType.success);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final isLoading = ref.watch(authProvider).isLoading;
     return ReactiveForm(
       formGroup: _form,
       child: AutofillGroup(
@@ -77,7 +99,22 @@ class _LoginFormState extends State<LoginForm> {
                 ),
               ],
             ),
-            FilledButton(onPressed: _submit, child: const Text('Log in')),
+            FilledButton(
+              onPressed: isLoading ? null : () async => await _submit(),
+              child: isLoading
+                  ? Row(
+                      spacing: AppSpacing.lg,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox.square(
+                          dimension: 20,
+                          child: CircularProgressIndicator(strokeWidth: 3),
+                        ),
+                        Text("Logging in..."),
+                      ],
+                    )
+                  : Text("Log In"),
+            ),
             AuthSwitchPrompt(
               prompt: "Don't have an account?",
               action: 'Sign up',

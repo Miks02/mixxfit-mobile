@@ -15,6 +15,12 @@ class AuthBackgroundPattern extends StatelessWidget {
     (FontAwesomeIcons.personBiking, 0.70, 0.33, 44.0, -0.3),
     (FontAwesomeIcons.droplet, 0.22, 0.36, 30.0, 0.4),
     (FontAwesomeIcons.spa, 0.45, 0.30, 30.0, 0.0),
+    (FontAwesomeIcons.appleWhole, 0.08, 0.45, 34.0, 0.3),
+    (FontAwesomeIcons.weightHanging, 0.36, 0.48, 36.0, -0.2),
+    (FontAwesomeIcons.personSwimming, 0.62, 0.43, 40.0, 0.2),
+    (FontAwesomeIcons.medal, 0.88, 0.47, 32.0, -0.3),
+    (FontAwesomeIcons.bolt, 0.20, 0.55, 30.0, 0.4),
+    (FontAwesomeIcons.bed, 0.74, 0.56, 34.0, -0.1),
   ];
 
   @override
