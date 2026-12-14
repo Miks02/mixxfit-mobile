@@ -37,14 +37,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       final isPublic = _publicRoutes.contains(location);
 
       if (!isLoggedIn) {
-        print("Neulogovan: ${auth.error}");
         return isPublic ? null : AppRoutes.login;
       }
-
-      if (isLoggedIn) {
-        print("Ulogovan");
-      }
-
+      
       if (isPublic || location == AppRoutes.splash) {
         return AppRoutes.dashboard;
       }
