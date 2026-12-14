@@ -2,21 +2,28 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mixxfit/features/auth/data/auth_repository.dart';
-import 'package:mixxfit/features/auth/data/models/auth_response.dart';
+import 'package:mixxfit/features/auth/data/models/auth_user.dart';
 
-class AuthNotifier extends AsyncNotifier<AuthResponse?> {
+class AuthNotifier extends AsyncNotifier<AuthUser?> {
   AuthRepository get _repo => ref.read(authRepositoryProvider);
 
   @override
-  FutureOr<AuthResponse?> build() async {
+  FutureOr<AuthUser?> build() async {
     if (!await _repo.hasSession()) return null;
-    return _repo.getMe();
+    return await _repo.getMe();
   }
 
   Future<void> login({required String email, required String password}) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() async {
-      return await _repo.login(email, password);
+      final response = await _repo.login(email, password);
+
+      return AuthUser(
+        firstName: response.firstName,
+        lastName: response.lastName,
+        email: response.email,
+        roles: response.roles,
+      );
     });
   }
 
@@ -27,10 +34,17 @@ class AuthNotifier extends AsyncNotifier<AuthResponse?> {
   }) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() async {
-      return await _repo.register(
+      final response = await _repo.register(
         email: email,
         password: password,
         confirmPassword: confirmPassword,
+      );
+
+      return AuthUser(
+        firstName: response.firstName,
+        lastName: response.lastName,
+        email: response.email,
+        roles: response.roles,
       );
     });
   }
@@ -51,6 +65,6 @@ class AuthNotifier extends AsyncNotifier<AuthResponse?> {
   }
 }
 
-final authProvider = AsyncNotifierProvider<AuthNotifier, AuthResponse?>(
+final authProvider = AsyncNotifierProvider<AuthNotifier, AuthUser?>(
   AuthNotifier.new,
 );
