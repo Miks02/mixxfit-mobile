@@ -43,27 +43,42 @@ class _LoginFormState extends State<LoginForm> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.md,
           children: [
-            const AuthHeading(
-              title: 'Welcome back',
-              subtitle: 'Log in to continue your progress',
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.xxl,
+              children: [
+                const AuthHeading(
+                  title: 'Welcome back',
+                  subtitle: 'Log in to continue your progress',
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppSpacing.lg,
+                  children: [
+                    const EmailField(formControlName: LoginFormFactory.email),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        PasswordField(
+                          formControlName: LoginFormFactory.password,
+                          hint: 'Password',
+                          textInputAction: TextInputAction.done,
+                          onSubmitted: _submit,
+                          validationMessages: {
+                            ValidationMessage.required: (_) =>
+                                'Password is required',
+                          },
+                        ),
+                        const ForgotPasswordButton(),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
             ),
-            const SizedBox(height: AppSpacing.xxl),
-            const EmailField(formControlName: LoginFormFactory.email),
-            const SizedBox(height: AppSpacing.lg),
-            PasswordField(
-              formControlName: LoginFormFactory.password,
-              hint: 'Password',
-              textInputAction: TextInputAction.done,
-              onSubmitted: _submit,
-              validationMessages: {
-                ValidationMessage.required: (_) => 'Password is required',
-              },
-            ),
-            const ForgotPasswordButton(),
-            const SizedBox(height: AppSpacing.xs),
             FilledButton(onPressed: _submit, child: const Text('Log in')),
-            const SizedBox(height: AppSpacing.md),
             AuthSwitchPrompt(
               prompt: "Don't have an account?",
               action: 'Sign up',

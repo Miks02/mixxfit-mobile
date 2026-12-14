@@ -35,3 +35,13 @@ abstract final class RegisterFormFactory {
     validators: [Validators.mustMatch(password, confirmPassword)],
   );
 }
+
+abstract final class ForgotPasswordFormFactory {
+  static const email = 'email';
+
+  static FormGroup create() => FormGroup({
+    email: FormControl<String>(
+      validators: [Validators.required, Validators.email],
+    ),
+  });
+}

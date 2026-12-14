@@ -6,7 +6,6 @@ import 'package:mixxfit/features/auth/widgets/auth_background_pattern.dart';
 import 'package:mixxfit/features/auth/widgets/auth_form_switcher.dart';
 import 'package:mixxfit/features/auth/widgets/auth_logo.dart';
 import 'package:mixxfit/features/auth/widgets/auth_sheet.dart';
-import 'package:mixxfit/features/auth/widgets/legal_text.dart';
 import 'package:mixxfit/shared/theme/theme.dart';
 
 class AuthScreen extends StatelessWidget {
@@ -46,14 +45,7 @@ class AuthScreen extends StatelessWidget {
                     AuthSheet(
                       minHeight: minSheet,
                       maxHeight: maxSheet,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          AuthFormSwitcher(mode: mode),
-                          const SizedBox(height: AppSpacing.xxl),
-                          const LegalText(),
-                        ],
-                      ),
+                      child: AuthFormSwitcher(mode: mode),
                     ),
                   ],
                 );

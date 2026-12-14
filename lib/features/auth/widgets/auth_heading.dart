@@ -11,13 +11,13 @@ class AuthHeading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      spacing: AppSpacing.xs,
       children: [
         Text(
           title,
           style: context.textStyles.headlineMedium,
           textAlign: TextAlign.center,
         ),
-        const SizedBox(height: AppSpacing.xs),
         Text(
           subtitle,
           textAlign: TextAlign.center,

@@ -5,6 +5,7 @@ import 'package:mixxfit/features/auth/factories/auth_factories.dart';
 import 'package:mixxfit/features/auth/widgets/auth_heading.dart';
 import 'package:mixxfit/features/auth/widgets/auth_switch_prompt.dart';
 import 'package:mixxfit/features/auth/widgets/email_field.dart';
+import 'package:mixxfit/features/auth/widgets/legal_text.dart';
 import 'package:mixxfit/features/auth/widgets/password_field.dart';
 import 'package:mixxfit/shared/theme/theme.dart';
 
@@ -42,50 +43,64 @@ class _RegisterFormState extends State<RegisterForm> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.md,
           children: [
-            const AuthHeading(
-              title: 'Create account',
-              subtitle: 'Start tracking your workouts and progress',
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.xxl,
+              children: [
+                const AuthHeading(
+                  title: 'Create account',
+                  subtitle: 'Start tracking your workouts and progress',
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppSpacing.lg,
+                  children: [
+                    const EmailField(
+                      formControlName: RegisterFormFactory.email,
+                    ),
+                    PasswordField(
+                      formControlName: RegisterFormFactory.password,
+                      hint: 'Password',
+                      helperText:
+                          'At least ${RegisterFormFactory.passwordMinLength} characters',
+                      autofillHints: const [AutofillHints.newPassword],
+                      validationMessages: {
+                        ValidationMessage.required: (_) =>
+                            'Password is required',
+                        ValidationMessage.minLength: (_) =>
+                            'Use at least ${RegisterFormFactory.passwordMinLength} '
+                            'characters',
+                      },
+                    ),
+                    PasswordField(
+                      formControlName: RegisterFormFactory.confirmPassword,
+                      hint: 'Confirm Password',
+                      textInputAction: TextInputAction.done,
+                      autofillHints: const [AutofillHints.newPassword],
+                      onSubmitted: _submit,
+                      validationMessages: {
+                        ValidationMessage.required: (_) =>
+                            'Confirm your password',
+                        ValidationMessage.mustMatch: (_) =>
+                            'Passwords do not match',
+                      },
+                    ),
+                  ],
+                ),
+                FilledButton(
+                  onPressed: _submit,
+                  child: const Text('Create account'),
+                ),
+              ],
             ),
-            const SizedBox(height: AppSpacing.xxl),
-            const EmailField(formControlName: RegisterFormFactory.email),
-            const SizedBox(height: AppSpacing.lg),
-            PasswordField(
-              formControlName: RegisterFormFactory.password,
-              hint: 'Password',
-              helperText:
-                  'At least ${RegisterFormFactory.passwordMinLength} characters',
-              autofillHints: const [AutofillHints.newPassword],
-              validationMessages: {
-                ValidationMessage.required: (_) => 'Password is required',
-                ValidationMessage.minLength: (_) =>
-                    'Use at least ${RegisterFormFactory.passwordMinLength} '
-                    'characters',
-              },
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            PasswordField(
-              formControlName: RegisterFormFactory.confirmPassword,
-              hint: 'Confirm Password',
-              textInputAction: TextInputAction.done,
-              autofillHints: const [AutofillHints.newPassword],
-              onSubmitted: _submit,
-              validationMessages: {
-                ValidationMessage.required: (_) => 'Confirm your password',
-                ValidationMessage.mustMatch: (_) => 'Passwords do not match',
-              },
-            ),
-            const SizedBox(height: AppSpacing.xxl),
-            FilledButton(
-              onPressed: _submit,
-              child: const Text('Create account'),
-            ),
-            const SizedBox(height: AppSpacing.md),
             AuthSwitchPrompt(
               prompt: 'Already have an account?',
               action: 'Log in',
               onTap: widget.onSwitch,
             ),
+            const LegalText(),
           ],
         ),
       ),

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:mixxfit/features/auth/models/auth_mode.dart';
 import 'package:mixxfit/features/auth/widgets/auth_motion.dart';
+import 'package:mixxfit/features/auth/widgets/forgot_password_form.dart';
 import 'package:mixxfit/features/auth/widgets/login_form.dart';
 import 'package:mixxfit/features/auth/widgets/register_form.dart';
 
@@ -33,6 +34,10 @@ class AuthFormSwitcher extends StatelessWidget {
         ),
         AuthMode.register => RegisterForm(
           key: const ValueKey(AuthMode.register),
+          onSwitch: () => _switchMode(context),
+        ),
+        AuthMode.forgotPassword => ForgotPasswordForm(
+          key: const ValueKey(AuthMode.forgotPassword),
           onSwitch: () => _switchMode(context),
         ),
       },

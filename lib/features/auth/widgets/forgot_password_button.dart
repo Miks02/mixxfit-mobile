@@ -1,4 +1,6 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mixxfit/app/router/app_routes.dart';
 
 import 'package:mixxfit/shared/theme/theme.dart';
 
@@ -10,7 +12,7 @@ class ForgotPasswordButton extends StatelessWidget {
     return Align(
       alignment: Alignment.centerRight,
       child: TextButton(
-        onPressed: () => context.showAppSnackBar('Password reset link sent.'),
+        onPressed: () => context.go(AppRoutes.forgotPassword),
         child: const Text('Forgot password?'),
       ),
     );

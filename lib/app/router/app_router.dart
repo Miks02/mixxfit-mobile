@@ -23,5 +23,9 @@ final appRouter = GoRouter(
       path: AppRoutes.register,
       pageBuilder: (_, _) => _authPage(AuthMode.register),
     ),
+    GoRoute(
+      path: AppRoutes.forgotPassword,
+      pageBuilder: (_, _) => _authPage(AuthMode.forgotPassword),
+    ),
   ],
 );
