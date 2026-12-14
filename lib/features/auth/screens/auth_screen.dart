@@ -1,17 +1,16 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:mixxfit/features/auth/models/auth_mode.dart';
 import 'package:mixxfit/features/auth/widgets/auth_background_pattern.dart';
-import 'package:mixxfit/features/auth/widgets/auth_form_switcher.dart';
 import 'package:mixxfit/features/auth/widgets/auth_logo.dart';
+import 'package:mixxfit/features/auth/widgets/auth_motion.dart';
 import 'package:mixxfit/features/auth/widgets/auth_sheet.dart';
 import 'package:mixxfit/shared/theme/theme.dart';
 
 class AuthScreen extends StatelessWidget {
-  const AuthScreen({super.key, required this.mode});
+  const AuthScreen({super.key, required this.form});
 
-  final AuthMode mode;
+  final Widget form;
 
   static const _minLogoSpace = 96.0;
   static const _minSheetFraction = 0.5;
@@ -45,7 +44,16 @@ class AuthScreen extends StatelessWidget {
                     AuthSheet(
                       minHeight: minSheet,
                       maxHeight: maxSheet,
-                      child: AuthFormSwitcher(mode: mode),
+                      child: AnimatedSwitcher(
+                        duration: AuthMotion.formSwitchDuration,
+                        switchInCurve: Curves.easeOut,
+                        switchOutCurve: Curves.easeIn,
+                        layoutBuilder: (current, previous) => Stack(
+                          alignment: Alignment.topCenter,
+                          children: [...previous, ?current],
+                        ),
+                        child: form,
+                      ),
                     ),
                   ],
                 );

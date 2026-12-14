@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mixxfit/app/router/app_routes.dart';
 import 'package:mixxfit/features/auth/factories/auth_factories.dart';
 import 'package:mixxfit/features/auth/widgets/auth_heading.dart';
 import 'package:mixxfit/features/auth/widgets/auth_switch_prompt.dart';
@@ -7,9 +8,7 @@ import 'package:mixxfit/shared/theme/app_spacing.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 class ForgotPasswordForm extends StatefulWidget {
-  const new({super.key, required this.onSwitch});
-
-  final VoidCallback onSwitch;
+  const ForgotPasswordForm({super.key});
 
   @override
   State<ForgotPasswordForm> createState() => _ForgotPasswordFormState();
@@ -43,7 +42,7 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
             AuthSwitchPrompt(
               prompt: 'Not registered yet?',
               action: 'Sign up',
-              onTap: widget.onSwitch,
+              route: AppRoutes.register,
             ),
           ],
         ),

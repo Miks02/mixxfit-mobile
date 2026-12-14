@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mixxfit/app/router/app_routes.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 import 'package:mixxfit/features/auth/factories/auth_factories.dart';
@@ -10,9 +11,7 @@ import 'package:mixxfit/features/auth/widgets/password_field.dart';
 import 'package:mixxfit/shared/theme/theme.dart';
 
 class RegisterForm extends StatefulWidget {
-  const RegisterForm({super.key, required this.onSwitch});
-
-  final VoidCallback onSwitch;
+  const RegisterForm({super.key});
 
   @override
   State<RegisterForm> createState() => _RegisterFormState();
@@ -98,7 +97,7 @@ class _RegisterFormState extends State<RegisterForm> {
             AuthSwitchPrompt(
               prompt: 'Already have an account?',
               action: 'Log in',
-              onTap: widget.onSwitch,
+              route: AppRoutes.login,
             ),
             const LegalText(),
           ],
