@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mixxfit/app/network/auth_interceptor.dart';
+import 'package:mixxfit/app/storage/token_storage.dart';
 
 final dioProvider = Provider<Dio>((ref) {
   final dio = Dio(
@@ -15,6 +17,10 @@ final dioProvider = Provider<Dio>((ref) {
   if (kDebugMode) {
     dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
   }
+
+  dio.interceptors.add(
+    AuthInterceptor(tokenStorage: ref.watch(tokenStorageProvider)),
+  );
 
   ref.onDispose(dio.close);
   return dio;
