@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mixxfit/app/storage/token_storage.dart';
 import 'package:mixxfit/features/auth/data/auth_repository.dart';
 import 'package:mixxfit/features/auth/data/models/auth_user.dart';
 
@@ -9,6 +10,12 @@ class AuthNotifier extends AsyncNotifier<AuthUser?> {
 
   @override
   FutureOr<AuthUser?> build() async {
+    final sub = ref.read(tokenStorageProvider).onCleared.listen((_) {
+      state = const AsyncData(null);
+    });
+
+    ref.onDispose(sub.cancel);
+
     if (!await _repo.hasSession()) return null;
     return await _repo.getMe();
   }

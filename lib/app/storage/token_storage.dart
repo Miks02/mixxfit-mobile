@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -5,6 +7,7 @@ class TokenStorage {
   TokenStorage({required this._storage});
 
   final FlutterSecureStorage _storage;
+  final _clearedController = StreamController<void>.broadcast();
 
   static const _accessTokenKey = 'access_token';
   static const _refreshTokenKey = 'refresh_token';
@@ -14,6 +17,7 @@ class TokenStorage {
   String? _refreshToken;
   DateTime? _refreshExpiresAt;
 
+  Stream<void> get onCleared => _clearedController.stream;
   Future<void>? _loading;
 
   Future<void> _ensureLoaded() => _loading ??= _load();
@@ -67,6 +71,7 @@ class TokenStorage {
     _refreshToken = null;
     _refreshExpiresAt = null;
     await _storage.deleteAll();
+    _clearedController.add(null);
   }
 }
 
