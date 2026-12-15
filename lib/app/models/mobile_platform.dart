@@ -1,0 +1,4 @@
+enum MobilePlatform {
+  android,
+  ios
+}
