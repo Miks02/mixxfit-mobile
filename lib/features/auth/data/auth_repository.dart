@@ -95,18 +95,7 @@ class AuthRepository {
     await _tokenStorage.clear();
   }
 
-  Future<void> rotateTokens() async {
-    final tokens = await _dio.post<Map<String, dynamic>>("/auth/rotate-tokens");
-
-    final data = TokensResponse.fromJson(tokens.data!);
-
-    await _tokenStorage.clear();
-    await _tokenStorage.save(
-      accessToken: data.accessToken,
-      refreshToken: data.refreshToken,
-      refreshTokenExpiresAt: data.refreshTokenExpiresAt,
-    );
-  }
+  
 }
 
 final authRepositoryProvider = Provider<AuthRepository>(
