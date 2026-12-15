@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mixxfit/app/router/app_routes.dart';
 import 'package:mixxfit/features/auth/factories/auth_factories.dart';
-import 'package:mixxfit/features/auth/providers/auth_notifier.dart';
+import 'package:mixxfit/features/auth/providers/forgot_password_notifier.dart';
 import 'package:mixxfit/features/auth/widgets/auth_heading.dart';
 import 'package:mixxfit/features/auth/widgets/auth_switch_prompt.dart';
 import 'package:mixxfit/features/auth/widgets/email_field.dart';
@@ -34,23 +34,27 @@ class _ForgotPasswordFormState extends ConsumerState<ForgotPasswordForm> {
 
     final email = _form.control(ForgotPasswordFormFactory.email).value;
 
-    await ref.read(authProvider.notifier).forgotPassword(email);
-
-    if (!mounted) return;
-
-    if (ref.read(authProvider).hasError) {
-      context.showAppSnackBar(
-        "An error has occured",
-        type: AppSnackBarType.error,
-      );
-      return;
-    }
-
-    context.showAppSnackBar("Email sent!", type: AppSnackBarType.success);
+    await ref.read(forgotPasswordProvider.notifier).forgotPassword(email);
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(forgotPasswordProvider, (_, next) {
+      if (next.hasError) {
+        context.showAppSnackBar(
+          "An error occured",
+          type: AppSnackBarType.error,
+        );
+        return;
+      }
+      if (!next.isLoading && next.value == true) {
+        context.showAppSnackBar(
+          "Reset link has been sent!",
+          type: AppSnackBarType.success,
+        );
+      }
+    });
+
     return ReactiveForm(
       formGroup: _form,
       child: AutofillGroup(
