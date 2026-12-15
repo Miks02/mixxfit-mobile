@@ -74,6 +74,13 @@ class AuthNotifier extends AsyncNotifier<AuthUser?> {
       return null;
     });
   }
+
+  Future<void> forgotPassword(String email) async {
+    state = const AsyncLoading();
+    await AsyncValue.guard(() async {
+      await _repo.sendPasswordResetLink(email);
+    });
+  }
 }
 
 final authProvider = AsyncNotifierProvider<AuthNotifier, AuthUser?>(

@@ -5,9 +5,9 @@ import 'package:mixxfit/app/services/device_info_service.dart';
 import 'package:mixxfit/app/storage/token_storage.dart';
 import 'package:mixxfit/features/auth/data/models/auth_response.dart';
 import 'package:mixxfit/features/auth/data/models/auth_user.dart';
+import 'package:mixxfit/features/auth/data/models/forgot_password_request.dart';
 import 'package:mixxfit/features/auth/data/models/login_request.dart';
 import 'package:mixxfit/features/auth/data/models/register_request.dart';
-import 'package:mixxfit/features/auth/data/models/tokens_response.dart';
 
 class AuthRepository {
   AuthRepository({
@@ -95,7 +95,11 @@ class AuthRepository {
     await _tokenStorage.clear();
   }
 
-  
+  Future<void> sendPasswordResetLink(String email) async {
+    final request = ForgotPasswordRequest(email: email).toJson();
+
+    await _dio.post('/auth/forgot-password', data: request);
+  }
 }
 
 final authRepositoryProvider = Provider<AuthRepository>(

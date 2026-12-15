@@ -13,7 +13,7 @@ class AuthScreen extends StatelessWidget {
   final Widget form;
 
   static const _minLogoSpace = 96.0;
-  static const _minSheetFraction = 0.5;
+  static const _minSheetFraction = 0.4;
 
   @override
   Widget build(BuildContext context) {
