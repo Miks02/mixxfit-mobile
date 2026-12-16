@@ -20,7 +20,7 @@ class MyApp extends ConsumerWidget {
       title: 'MixxFit',
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.light,
+      themeMode: ThemeMode.system,
       routerConfig: router,
     );
   }
