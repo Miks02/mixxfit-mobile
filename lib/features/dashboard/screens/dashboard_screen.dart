@@ -36,7 +36,7 @@ class DashboardScreen extends ConsumerWidget {
             cards: [
               StatCard(
                 title: "Last Workout",
-                value: "13. dec 2026",
+                value: "13 dec 2026",
                 accent: context.appColors.neutral,
                 iconData: FontAwesomeIcons.dumbbell,
               ),

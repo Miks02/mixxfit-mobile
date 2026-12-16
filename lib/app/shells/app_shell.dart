@@ -2,15 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mixxfit/app/shells/add_bottom_sheet.dart';
 import 'package:mixxfit/app/shells/custom_drawer.dart';
-import 'package:mixxfit/shared/theme/app_spacing.dart';
-
-class NavItemType {
-  const NavItemType({required this.icon, required this.routeIndex});
-
-  final FaIconData icon;
-  final int routeIndex;
-}
+import 'package:mixxfit/shared/theme/theme.dart';
 
 const navItems = [
   NavItemType(icon: FontAwesomeIcons.solidChartBar, routeIndex: 0),
@@ -21,9 +15,9 @@ const navItems = [
 ];
 
 class AppShell extends ConsumerWidget {
-  const new({super.key, required this.navigationShell});
-
   final StatefulNavigationShell navigationShell;
+
+  const new({super.key, required this.navigationShell});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -78,7 +72,7 @@ class AppShell extends ConsumerWidget {
                 ),
               ),
               FloatingActionButton(
-                onPressed: () => {},
+                onPressed: () => AddBottomSheet.show(context),
                 child: FaIcon(FontAwesomeIcons.plus, size: 20),
               ),
             ],
@@ -89,12 +83,19 @@ class AppShell extends ConsumerWidget {
   }
 }
 
-class _NavItem extends StatelessWidget {
-  const new({required this.icon, required this.selected, required this.onTap});
+class NavItemType {
+  final FaIconData icon;
 
+  final int routeIndex;
+  const NavItemType({required this.icon, required this.routeIndex});
+}
+
+class _NavItem extends StatelessWidget {
   final bool selected;
+
   final FaIconData icon;
   final VoidCallback onTap;
+  const new({required this.icon, required this.selected, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
