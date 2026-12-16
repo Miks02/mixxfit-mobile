@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mixxfit/features/dashboard/widgets/quick_actions.dart';
 import 'package:mixxfit/features/dashboard/widgets/stat_card.dart';
 import 'package:mixxfit/features/dashboard/widgets/statistics.dart';
 import 'package:mixxfit/shared/theme/theme.dart';
@@ -57,6 +58,7 @@ class DashboardScreen extends ConsumerWidget {
               ),
             ],
           ),
+          QuickActions(),
         ],
       ),
     );

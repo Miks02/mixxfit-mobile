@@ -120,7 +120,6 @@ class CustomDrawer extends ConsumerWidget {
 
 class _DrawerItem extends StatelessWidget {
   const new({
-    super.key,
     required this.label,
     required this.selected,
     required this.icon,
