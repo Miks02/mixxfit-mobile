@@ -400,10 +400,13 @@ abstract final class AppTheme {
       ),
 
       listTileTheme: ListTileThemeData(
-        iconColor: cs.onSurfaceVariant,
-        textColor: cs.onSurface,
-        selectedColor: isDark ? cs.primary : cs.onSurface,
-        selectedTileColor: cs.secondaryContainer,
+        iconColor: isDark ? cs.onSurfaceVariant : navIconColor,
+        textColor: isDark ? cs.onSurface : navIconColor,
+        titleTextStyle: _textTheme.titleSmall,
+        subtitleTextStyle: _textTheme.bodySmall,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.xxl),
+        ),
       ),
 
       // Expanded tiles default to the primary color (unreadable on light).
@@ -540,6 +543,7 @@ abstract final class AppTheme {
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: cs.primary,
         foregroundColor: cs.onPrimary,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       ),
 
       // Mobile replacement for the web's centered modals (forms, filters).
@@ -668,7 +672,7 @@ abstract final class AppTheme {
             color: states.contains(WidgetState.selected)
                 ? navSelectedColor
                 : navIconColor,
-            size: 26,
+            size: 20,
           ),
         ),
       ),
@@ -693,7 +697,7 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
       ),
 
-      // Web badge: bg-amber-100 text-amber-700 rounded-lg text-sm font-semibold.
+      // Web badge: bg-amber-100 text-am ber-700 rounded-lg text-sm font-semibold.
       chipTheme: ChipThemeData(
         backgroundColor: cs.secondaryContainer,
         selectedColor: cs.primary,

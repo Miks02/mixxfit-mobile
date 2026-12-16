@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mixxfit/app/router/app_routes.dart';
 import 'package:mixxfit/app/screens/splash_screen.dart';
+import 'package:mixxfit/app/shells/app_shell.dart';
 import 'package:mixxfit/features/auth/providers/auth_notifier.dart';
 import 'package:mixxfit/features/auth/screens/auth_screen.dart';
 import 'package:mixxfit/features/auth/widgets/forgot_password_form.dart';
@@ -40,7 +41,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (!isLoggedIn) {
         return isPublic ? null : AppRoutes.login;
       }
-      
+
       if (isPublic || location == AppRoutes.splash) {
         return AppRoutes.dashboard;
       }
@@ -61,9 +62,19 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.forgotPassword,
         pageBuilder: (_, _) => _authPage(const ForgotPasswordForm()),
       ),
-      GoRoute(
-        path: AppRoutes.dashboard,
-        builder: (_, _) => const DashboardScreen(),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) =>
+            AppShell(navigationShell: navigationShell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.dashboard,
+                builder: (_, _) => DashboardScreen(),
+              ),
+            ],
+          ),
+        ],
       ),
     ],
   );
