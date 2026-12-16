@@ -7,18 +7,27 @@ import 'package:mixxfit/app/shells/custom_drawer.dart';
 import 'package:mixxfit/shared/theme/app_spacing.dart';
 
 class NavItemType {
-  const NavItemType({required this.icon, required this.route});
+  const NavItemType({
+    required this.icon,
+    required this.route,
+    required this.routeIndex,
+  });
 
   final FaIconData icon;
   final String route;
+  final int routeIndex;
 }
 
 const navItems = [
-  NavItemType(icon: FontAwesomeIcons.solidChartBar, route: AppRoutes.dashboard),
-  NavItemType(icon: FontAwesomeIcons.dumbbell, route: ''),
-  NavItemType(icon: FontAwesomeIcons.weightScale, route: ''),
-  NavItemType(icon: FontAwesomeIcons.utensils, route: ''),
-  NavItemType(icon: FontAwesomeIcons.solidUser, route: ''),
+  NavItemType(
+    icon: FontAwesomeIcons.solidChartBar,
+    route: AppRoutes.dashboard,
+    routeIndex: 0,
+  ),
+  NavItemType(icon: FontAwesomeIcons.dumbbell, route: '', routeIndex: 1),
+  NavItemType(icon: FontAwesomeIcons.weightScale, route: '', routeIndex: 2),
+  NavItemType(icon: FontAwesomeIcons.utensils, route: '', routeIndex: 3),
+  NavItemType(icon: FontAwesomeIcons.solidUser, route: '', routeIndex: 4),
 ];
 
 class AppShell extends ConsumerWidget {
@@ -28,8 +37,6 @@ class AppShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final currentLocation = GoRouterState.of(context).uri.toString();
-
     return Scaffold(
       drawer: CustomDrawer(navigationShell: navigationShell),
       body: navigationShell,
@@ -56,9 +63,10 @@ class AppShell extends ConsumerWidget {
                           NavItem(
                             icon: item.icon,
                             destination: item.route,
-                            selected: currentLocation == item.route,
+                            selected:
+                                item.routeIndex == navigationShell.currentIndex,
                             onTap: () {
-                              GoRouter.of(context).go(item.route);
+                              navigationShell.goBranch(item.routeIndex);
                             },
                           ),
                         Padding(
@@ -80,7 +88,7 @@ class AppShell extends ConsumerWidget {
                 ),
               ),
               FloatingActionButton(
-                onPressed: () => Scaffold.of(context).openDrawer(),
+                onPressed: () => {},
                 child: FaIcon(FontAwesomeIcons.plus, size: 20),
               ),
             ],
