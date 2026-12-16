@@ -669,7 +669,7 @@ abstract final class AppTheme {
             color: states.contains(WidgetState.selected)
                 ? navSelectedColor
                 : navIconColor,
-            size: 26,
+            size: 20,
           ),
         ),
       ),

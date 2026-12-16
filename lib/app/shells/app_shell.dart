@@ -39,8 +39,13 @@ class AppShell extends ConsumerWidget {
             children: [
               Expanded(
                 child: Material(
-                  borderRadius: BorderRadius.circular(AppSpacing.xxl),
+                  elevation:
+                      FloatingActionButtonTheme.of(context).elevation ?? 6,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppSpacing.xxl),
+                  ),
                   color: NavigationBarTheme.of(context).backgroundColor,
+                  clipBehavior: Clip.antiAlias,
                   child: Padding(
                     padding: EdgeInsets.all(AppSpacing.xxs),
                     child: Row(
@@ -50,12 +55,18 @@ class AppShell extends ConsumerWidget {
                             icon: item.icon,
                             destination: item.route,
                             selected: currentLocation == item.route,
+                            onTap: () {
+                              GoRouter.of(context).go(item.route);
+                            },
                           ),
                         Padding(
                           padding: EdgeInsets.all(AppSpacing.xxs),
                           child: IconButton(
                             onPressed: () {},
-                            icon: FaIcon(FontAwesomeIcons.barsStaggered),
+                            icon: FaIcon(
+                              FontAwesomeIcons.barsStaggered,
+                              size: 20,
+                            ),
                           ),
                         ),
                       ],
@@ -65,7 +76,7 @@ class AppShell extends ConsumerWidget {
               ),
               FloatingActionButton(
                 onPressed: () {},
-                child: FaIcon(FontAwesomeIcons.plus),
+                child: FaIcon(FontAwesomeIcons.plus, size: 20),
               ),
             ],
           ),
@@ -81,11 +92,13 @@ class NavItem extends StatelessWidget {
     required this.icon,
     required this.destination,
     required this.selected,
+    required this.onTap,
   });
 
   final bool selected;
   final FaIconData icon;
   final String destination;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -94,7 +107,7 @@ class NavItem extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.all(AppSpacing.xxs),
       child: IconButton(
-        onPressed: () {},
+        onPressed: onTap,
         icon: FaIcon(icon),
         color: iconTheme?.color,
         iconSize: iconTheme?.size,

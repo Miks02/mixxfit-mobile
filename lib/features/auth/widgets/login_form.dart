@@ -72,7 +72,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
               children: [
                 const AuthHeading(
                   title: 'Welcome back',
-                  subtitle: 'Log in to continue your progress',
+                  subtitle: 'Logr in to continue your progress',
                 ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
