@@ -27,7 +27,7 @@ class CustomAppBar extends StatelessWidget {
           if (subtitle != null)
             Text(
               subtitle!,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: Theme.of(context).appBarTheme.foregroundColor,
               ),
             ),

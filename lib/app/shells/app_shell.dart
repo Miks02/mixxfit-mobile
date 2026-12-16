@@ -3,6 +3,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mixxfit/app/router/app_routes.dart';
+import 'package:mixxfit/app/shells/custom_drawer.dart';
 import 'package:mixxfit/shared/theme/app_spacing.dart';
 
 class NavItemType {
@@ -30,6 +31,7 @@ class AppShell extends ConsumerWidget {
     final currentLocation = GoRouterState.of(context).uri.toString();
 
     return Scaffold(
+      drawer: CustomDrawer(navigationShell: navigationShell),
       body: navigationShell,
       bottomNavigationBar: SafeArea(
         child: Padding(
@@ -61,11 +63,14 @@ class AppShell extends ConsumerWidget {
                           ),
                         Padding(
                           padding: EdgeInsets.all(AppSpacing.xxs),
-                          child: IconButton(
-                            onPressed: () {},
-                            icon: FaIcon(
-                              FontAwesomeIcons.barsStaggered,
-                              size: 20,
+                          child: Builder(
+                            builder: (context) => IconButton(
+                              onPressed: () =>
+                                  Scaffold.of(context).openDrawer(),
+                              icon: FaIcon(
+                                FontAwesomeIcons.barsStaggered,
+                                size: 20,
+                              ),
                             ),
                           ),
                         ),
@@ -75,7 +80,7 @@ class AppShell extends ConsumerWidget {
                 ),
               ),
               FloatingActionButton(
-                onPressed: () {},
+                onPressed: () => Scaffold.of(context).openDrawer(),
                 child: FaIcon(FontAwesomeIcons.plus, size: 20),
               ),
             ],
