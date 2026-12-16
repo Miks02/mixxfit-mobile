@@ -1,5 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mixxfit/features/dashboard/widgets/stat_card.dart';
+import 'package:mixxfit/features/dashboard/widgets/statistics.dart';
+import 'package:mixxfit/shared/theme/theme.dart';
 import 'package:mixxfit/shared/widgets/custom_app_bar.dart';
 
 class DashboardScreen extends ConsumerWidget {
@@ -22,6 +26,34 @@ class DashboardScreen extends ConsumerWidget {
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),
+              ),
+            ],
+          ),
+          Statistics(
+            cards: [
+              StatCard(
+                title: "Last Workout",
+                value: "13. dec 2026",
+                accent: context.appColors.neutral,
+                iconData: FontAwesomeIcons.dumbbell,
+              ),
+              StatCard(
+                title: "Workout Streak",
+                value: "5 Days",
+                accent: context.appColors.teal,
+                iconData: FontAwesomeIcons.boltLightning,
+              ),
+              StatCard(
+                title: "Current Weight",
+                value: "95 KG",
+                accent: context.appColors.violet,
+                iconData: FontAwesomeIcons.weightScale,
+              ),
+              StatCard(
+                title: "Daily Calories",
+                value: "2562 kCal",
+                accent: context.appColors.amber,
+                iconData: FontAwesomeIcons.fire,
               ),
             ],
           ),
