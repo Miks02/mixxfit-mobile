@@ -45,32 +45,35 @@ class WorkoutCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = context.textStyles;
 
-    return Padding(
-      padding: const EdgeInsets.all(AppSpacing.sm),
-      child: Row(
-        spacing: AppSpacing.lg,
-        children: [
-          _WorkoutIcon(workoutType: workoutType),
-          Expanded(
-            child: Column(
-              spacing: AppSpacing.xs,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.titleSmall,
-                ),
-                Text(
-                  '$_formattedDate | $_exercisesLabel',
-                  style: textTheme.labelSmall,
-                ),
-              ],
+    return InkWell(
+      onTap: () {},
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Row(
+          spacing: AppSpacing.lg,
+          children: [
+            _WorkoutIcon(workoutType: workoutType),
+            Expanded(
+              child: Column(
+                spacing: AppSpacing.xs,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textTheme.titleSmall,
+                  ),
+                  Text(
+                    '$_formattedDate | $_exercisesLabel',
+                    style: textTheme.labelSmall,
+                  ),
+                ],
+              ),
             ),
-          ),
-          Text('$length min', style: textTheme.labelSmall),
-        ],
+            Text('$length min', style: textTheme.labelSmall),
+          ],
+        ),
       ),
     );
   }

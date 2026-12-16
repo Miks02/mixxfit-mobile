@@ -81,7 +81,7 @@ class RecentWorkouts extends StatelessWidget {
                 height: 300,
                 child: ListView.builder(
                   itemCount: _recentWorkouts.length,
-                  padding: EdgeInsets.all(AppSpacing.xs),
+                  padding: EdgeInsets.all(0),
                   itemBuilder: (_, index) {
                     final workout = _recentWorkouts[index];
                     return WorkoutCard(
