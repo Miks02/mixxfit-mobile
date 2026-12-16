@@ -28,13 +28,14 @@ class AppShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
+      extendBody: true,
       drawer: CustomDrawer(navigationShell: navigationShell),
       body: navigationShell,
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(AppSpacing.sm),
           child: Row(
-            spacing: 12,
+            spacing: AppSpacing.md,
             children: [
               Expanded(
                 child: Material(
