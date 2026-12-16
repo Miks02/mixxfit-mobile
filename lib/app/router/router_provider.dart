@@ -10,6 +10,7 @@ import 'package:mixxfit/features/auth/widgets/forgot_password_form.dart';
 import 'package:mixxfit/features/auth/widgets/login_form.dart';
 import 'package:mixxfit/features/auth/widgets/register_form.dart';
 import 'package:mixxfit/features/dashboard/screens/dashboard_screen.dart';
+import 'package:mixxfit/features/weight-tracking/screens/weight_tracking_screen.dart';
 
 const _authPageKey = ValueKey('auth');
 
@@ -71,6 +72,22 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.dashboard,
                 builder: (_, _) => DashboardScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.workouts,
+                builder: (_, _) => Center(child: Text("Workouts")),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.weightTracking,
+                builder: (_, _) => WeightTrackingScreen(),
               ),
             ],
           ),
