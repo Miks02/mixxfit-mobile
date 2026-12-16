@@ -25,7 +25,10 @@ class StatCard extends StatelessWidget {
       child: Card(
         margin: EdgeInsets.only(bottom: AppSpacing.sm),
         child: Padding(
-          padding: EdgeInsets.all(AppSpacing.sm),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSpacing.sm,
+            vertical: AppSpacing.md,
+          ),
           child: Column(
             spacing: AppSpacing.md,
             crossAxisAlignment: CrossAxisAlignment.start,
