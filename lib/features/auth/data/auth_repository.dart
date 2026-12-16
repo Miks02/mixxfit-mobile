@@ -91,8 +91,13 @@ class AuthRepository {
   }
 
   Future<void> logout() async {
-    await _dio.post("/auth/logout");
+    final accessToken = await _tokenStorage.readAccessToken();
     await _tokenStorage.clear();
+
+    await _dio.post(
+      "/auth/logout",
+      options: Options(headers: {'Authorization': 'Bearer $accessToken'}),
+    );
   }
 
   Future<void> sendPasswordResetLink(String email) async {

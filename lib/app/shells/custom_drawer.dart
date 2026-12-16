@@ -1,15 +1,17 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mixxfit/features/auth/providers/auth_notifier.dart';
 import 'package:mixxfit/shared/theme/theme.dart';
 
-class CustomDrawer extends StatelessWidget {
+class CustomDrawer extends ConsumerWidget {
   const new({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     void navigateRoute(int index) {
       Navigator.pop(context);
       navigationShell.goBranch(index);
@@ -47,7 +49,7 @@ class CustomDrawer extends StatelessWidget {
                 bottom: AppSpacing.xl,
               ),
               child: ListTile(
-                onTap: () {},
+                onTap: () => ref.read(authProvider.notifier).logout(),
                 splashColor: context.colors.onErrorContainer,
                 leading: FaIcon(
                   FontAwesomeIcons.arrowRightFromBracket,
