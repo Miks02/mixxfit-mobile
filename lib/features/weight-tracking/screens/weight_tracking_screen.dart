@@ -1,10 +1,30 @@
 import 'package:flutter/widgets.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mixxfit/features/weight-tracking/widgets/current_goal.dart';
+import 'package:mixxfit/shared/widgets/custom_app_bar.dart';
 
 class WeightTrackingScreen extends StatelessWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text("Weight tracking screen"));
+    return Scaffold(
+      body: CustomScrollView(
+        slivers: [
+          CustomAppBar(
+            title: "Weight Tracking",
+            subtitle: "Weight log history and progress",
+            actions: [
+              IconButton(
+                onPressed: () {},
+                icon: FaIcon(FontAwesomeIcons.bullseye),
+              ),
+            ],
+          ),
+          CurrentGoal(currentWeight: 95, targetWeight: 85, startingWeight: 100),
+        ],
+      ),
+    );
   }
 }
