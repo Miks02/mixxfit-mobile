@@ -21,6 +21,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.violet,
     required this.green,
     required this.neutral,
+    required this.red,
   });
 
   final Color success;
@@ -43,6 +44,7 @@ class AppColors extends ThemeExtension<AppColors> {
   final AccentColor violet;
   final AccentColor green;
   final AccentColor neutral;
+  final AccentColor red;
 
   List<AccentColor> get accents => [amber, teal, violet, green, neutral];
 
@@ -75,6 +77,7 @@ class AppColors extends ThemeExtension<AppColors> {
       violet: a(AppPalette.violet600, AppPalette.violet500),
       green: a(AppPalette.green700, AppPalette.green500),
       neutral: a(AppPalette.slate700, AppPalette.slate500),
+      red: a(AppPalette.red700, AppPalette.red400),
     );
   }
 
@@ -100,6 +103,7 @@ class AppColors extends ThemeExtension<AppColors> {
       violet: a(AppPalette.violet500),
       green: a(AppPalette.green500),
       neutral: a(AppPalette.neutral400),
+      red: a(AppPalette.red400),
     );
   }
 
@@ -159,6 +163,7 @@ class AppColors extends ThemeExtension<AppColors> {
     AccentColor? violet,
     AccentColor? green,
     AccentColor? neutral,
+    AccentColor? red,
   }) {
     return AppColors(
       success: success ?? this.success,
@@ -176,6 +181,7 @@ class AppColors extends ThemeExtension<AppColors> {
       violet: violet ?? this.violet,
       green: green ?? this.green,
       neutral: neutral ?? this.neutral,
+      red: red ?? this.red,
     );
   }
 
@@ -200,6 +206,7 @@ class AppColors extends ThemeExtension<AppColors> {
       violet: x(violet, other.violet),
       green: x(green, other.green),
       neutral: x(neutral, other.neutral),
+      red: x(neutral, other.red),
     );
   }
 }

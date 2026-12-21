@@ -46,6 +46,13 @@ class AddBottomSheet extends StatelessWidget {
               onTap: () {}, // TODO: log a past workout
             ),
             _SheetItem(
+              icon: FontAwesomeIcons.listCheck,
+              accent: app.green,
+              title: "New Exercise",
+              subtitle: "Create your own exercises",
+              onTap: () {}, // TODO: create an exercise
+            ),
+            _SheetItem(
               icon: FontAwesomeIcons.weightScale,
               accent: app.violet,
               title: "New Weight Entry",
@@ -53,10 +60,10 @@ class AddBottomSheet extends StatelessWidget {
               onTap: () {}, // TODO: log weight
             ),
             _SheetItem(
-              icon: FontAwesomeIcons.listCheck,
-              accent: app.green,
-              title: "New Exercise",
-              subtitle: "Create your own exercises",
+              icon: FontAwesomeIcons.bullseye,
+              accent: app.red,
+              title: "New Weight Goal",
+              subtitle: "Set a new goal for yourself to reach",
               onTap: () {}, // TODO: create an exercise
             ),
           ],
