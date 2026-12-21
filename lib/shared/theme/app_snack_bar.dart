@@ -3,13 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'app_spacing.dart';
 import 'theme_context.dart';
 
-/// Mirrors the web's `.success-snackbar`, `.error-snackbar`,
-/// `.warning-snackbar` and `.info-snackbar` (icon + bold title + message).
 enum AppSnackBarType { success, error, warning, info }
 
 extension AppSnackBar on BuildContext {
-  /// [title] defaults to an English label per type ("Success", "Error"...);
-  /// pass a localized one when the app is translated.
   void showAppSnackBar(
     String message, {
     AppSnackBarType type = AppSnackBarType.info,

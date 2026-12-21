@@ -3,15 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'accent_color.dart';
 import 'app_palette.dart';
 
-/// Semantic colors from the web app that [ColorScheme] has no role for,
-/// plus a set of generic [AccentColor]s.
-///
-/// Nothing here is named after a feature. A widget takes a color as a
-/// parameter and the screen picks one: `StatTile(accent: app.amber)`,
-/// `ChartLegendDot(color: app.violet.color)`. Deleting a feature never leaves
-/// an unused color behind.
-///
-/// Access with `context.appColors`.
 @immutable
 class AppColors extends ThemeExtension<AppColors> {
   const AppColors({
@@ -32,41 +23,29 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.neutral,
   });
 
-  /// Success icons and fills (snackbar). Light: emerald-700 (white text on it
-  /// 5.5:1). For small success TEXT on a surface use [successContainer] +
-  /// [onSuccessContainer] (a pill): plain green text on the page is < 4.5:1.
   final Color success;
   final Color onSuccess;
 
-  /// Success hover/background tint. Web: emerald-50 / emerald-700.
   final Color successContainer;
   final Color onSuccessContainer;
 
-  /// Warning icon. Web: amber-500.
   final Color warning;
   final Color onWarning;
 
-  /// Info icon/snackbar. Light: blue-600 (white text on it 5.2:1).
   final Color info;
   final Color onInfo;
 
-  /// Confirm action button (the web's `buttonType="primary"`). Web: emerald-500.
   final Color confirm;
   final Color onConfirm;
 
-  // Generic accents: for badges, chart series, legend dots. The brand
-  // yellow is not here: use `context.colors.primary`.
   final AccentColor amber;
   final AccentColor teal;
   final AccentColor violet;
   final AccentColor green;
-  final AccentColor neutral; // gray: "no particular hue"
+  final AccentColor neutral;
 
-  /// All accents, e.g. to color N chart series in order.
   List<AccentColor> get accents => [amber, teal, violet, green, neutral];
 
-  /// Accent with the container as a light wash of [hue] over the card
-  /// [surface].
   static AccentColor _accent(
     Color color,
     Color hue,
@@ -77,10 +56,7 @@ class AppColors extends ThemeExtension<AppColors> {
     container: Color.alphaBlend(hue.withValues(alpha: alpha), surface),
   );
 
-  // Getters (not `static final`) so hot reload picks up edits immediately.
   static AppColors get light {
-    // 18% hue over the slate-200 card. Strong shades are 600/700: the 500s
-    // are under 3:1 on the light card.
     AccentColor a(Color color, Color hue) =>
         _accent(color, hue, AppPalette.slate200, .18);
     return AppColors(
@@ -102,9 +78,7 @@ class AppColors extends ThemeExtension<AppColors> {
     );
   }
 
-  /// Dark theme (the web has none): neutral grays, tinted containers.
   static AppColors get dark {
-    // 16% hue over the neutral-900 card (like other containers).
     AccentColor a(Color color) =>
         _accent(color, color, AppPalette.neutral900, .16);
     return AppColors(
@@ -129,8 +103,6 @@ class AppColors extends ThemeExtension<AppColors> {
     );
   }
 
-  // Value equality: without it every rebuild of MaterialApp produces a
-  // "different" ThemeData and triggers a needless theme animation.
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||

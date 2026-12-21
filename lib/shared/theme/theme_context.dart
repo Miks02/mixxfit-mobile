@@ -3,12 +3,17 @@ import 'package:material_ui/material_ui.dart';
 import 'app_colors.dart';
 
 extension ThemeContext on BuildContext {
-  /// Material roles: `context.colors.primary`, `.surface`, `.onSurface`...
-  ColorScheme get colors => Theme.of(this).colorScheme;
+  ThemeData get theme => Theme.of(this);
+  ColorScheme get colors => theme.colorScheme;
+  TextTheme get textStyles => theme.textTheme;
+  AppColors get appColors => theme.extension<AppColors>()!;
+  bool get isDark => theme.brightness == Brightness.dark;
 
-  /// Type scale: `context.textStyles.headlineSmall`...
-  TextTheme get textStyles => Theme.of(this).textTheme;
-
-  /// MixxFit semantic colors: `context.appColors.success`...
-  AppColors get appColors => Theme.of(this).extension<AppColors>()!;
+  CardThemeData get cardTheme => CardTheme.of(this);
+  AppBarThemeData get appBarTheme => AppBarTheme.of(this);
+  ListTileThemeData get listTileTheme => ListTileTheme.of(this);
+  BottomSheetThemeData get bottomSheetTheme => theme.bottomSheetTheme;
+  NavigationBarThemeData get navigationBarTheme => NavigationBarTheme.of(this);
+  FloatingActionButtonThemeData get floatingActionButtonTheme =>
+      FloatingActionButtonTheme.of(this);
 }
