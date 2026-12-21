@@ -1,7 +1,6 @@
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mixxfit/shared/theme/accent_color.dart';
-import 'package:mixxfit/shared/theme/app_spacing.dart';
+import 'package:mixxfit/shared/theme/theme.dart';
 
 class StatCard extends StatelessWidget {
   const StatCard({
@@ -45,7 +44,7 @@ class StatCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: AppSpacing.xxs,
                 children: [
-                  Text(value, style: Theme.of(context).textTheme.titleLarge),
+                  Text(value, style: context.textStyles.titleLarge),
                   Text(title),
                 ],
               ),

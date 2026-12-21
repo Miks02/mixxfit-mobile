@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mixxfit/shared/theme/app_spacing.dart';
+import 'package:mixxfit/shared/theme/theme.dart';
 
 class CustomAppBar extends StatelessWidget {
   const new({
@@ -23,12 +23,12 @@ class CustomAppBar extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: Theme.of(context).textTheme.headlineMedium),
+          Text(title, style: context.textStyles.headlineMedium),
           if (subtitle != null)
             Text(
               subtitle!,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).appBarTheme.foregroundColor,
+              style: context.textStyles.bodyMedium?.copyWith(
+                color: context.appBarTheme.foregroundColor,
               ),
             ),
         ],

@@ -6,8 +6,7 @@ import 'package:mixxfit/features/auth/providers/forgot_password_notifier.dart';
 import 'package:mixxfit/features/auth/widgets/auth_heading.dart';
 import 'package:mixxfit/features/auth/widgets/auth_switch_prompt.dart';
 import 'package:mixxfit/features/auth/widgets/email_field.dart';
-import 'package:mixxfit/shared/theme/app_snack_bar.dart';
-import 'package:mixxfit/shared/theme/app_spacing.dart';
+import 'package:mixxfit/shared/theme/theme.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 class ForgotPasswordForm extends ConsumerStatefulWidget {

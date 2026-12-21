@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mixxfit/shared/theme/app_spacing.dart';
+import 'package:mixxfit/shared/theme/theme.dart';
 
 class SectionHeader extends StatelessWidget {
   const new({super.key, required this.title, this.subHeader});
@@ -9,7 +9,7 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final textTheme = context.textStyles;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.sm,

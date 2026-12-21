@@ -86,7 +86,7 @@ class _SheetItem extends StatelessWidget {
     final textTheme = context.textStyles;
 
     return Material(
-      color: Theme.of(context).bottomSheetTheme.backgroundColor,
+      color: context.bottomSheetTheme.backgroundColor,
       clipBehavior: Clip.antiAlias,
       borderRadius: BorderRadius.circular(AppSpacing.md),
       child: InkWell(

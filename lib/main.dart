@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:mixxfit/app/router/router_provider.dart';
-import 'package:mixxfit/shared/theme/app_theme.dart';
+import 'package:mixxfit/shared/theme/theme.dart';
 
 void main() {
   runApp(ProviderScope(child: MyApp()));

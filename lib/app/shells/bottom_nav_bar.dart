@@ -29,11 +29,11 @@ class BottomNavBar extends StatelessWidget {
           children: [
             Expanded(
               child: Material(
-                elevation: FloatingActionButtonTheme.of(context).elevation ?? 6,
+                elevation: context.floatingActionButtonTheme.elevation ?? 6,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AppSpacing.xxl),
                 ),
-                color: NavigationBarTheme.of(context).backgroundColor,
+                color: context.navigationBarTheme.backgroundColor,
                 clipBehavior: Clip.antiAlias,
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.xxs),
@@ -86,8 +86,9 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final iconTheme = NavigationBarTheme.of(context).iconTheme
-        ?.resolve({if (selected) WidgetState.selected});
+    final iconTheme = context.navigationBarTheme.iconTheme?.resolve({
+      if (selected) WidgetState.selected,
+    });
     final size = iconTheme?.size ?? 20;
 
     // Expanded: every item gets the same share of the pill, so the gaps

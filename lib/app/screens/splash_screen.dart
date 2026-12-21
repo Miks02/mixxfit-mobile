@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mixxfit/shared/theme/app_spacing.dart';
+import 'package:mixxfit/shared/theme/theme.dart';
 
 class SplashScreen extends StatelessWidget {
   const new({super.key});

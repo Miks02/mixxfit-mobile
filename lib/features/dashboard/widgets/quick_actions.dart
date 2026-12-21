@@ -80,7 +80,7 @@ class _QuickActionButton extends StatelessWidget {
             textAlign: TextAlign.center,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.labelMedium,
+            style: context.textStyles.labelMedium,
           ),
         ],
       ),

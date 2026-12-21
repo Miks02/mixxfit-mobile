@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mixxfit/features/dashboard/widgets/workout_card.dart';
-import 'package:mixxfit/shared/theme/app_spacing.dart';
+import 'package:mixxfit/shared/theme/theme.dart';
 import 'package:mixxfit/shared/widgets/section_header.dart';
 
 typedef _MockWorkout = ({
@@ -75,7 +75,7 @@ class RecentWorkouts extends StatelessWidget {
               vertical: 0,
             ),
             child: Card(
-              color: Theme.of(context).cardColor,
+              color: context.theme.cardColor,
 
               child: SizedBox(
                 height: 300,

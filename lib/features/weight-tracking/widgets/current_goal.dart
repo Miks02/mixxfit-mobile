@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mixxfit/shared/theme/app_spacing.dart';
 import 'package:mixxfit/shared/theme/theme.dart';
 
 class CurrentGoal extends StatelessWidget {
@@ -35,10 +34,7 @@ class CurrentGoal extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  "$currentWeight",
-                  style: Theme.of(context).textTheme.displayLarge,
-                ),
+                Text("$currentWeight", style: context.textStyles.displayLarge),
                 Container(
                   decoration: BoxDecoration(
                     color: chipColor,
@@ -51,7 +47,7 @@ class CurrentGoal extends StatelessWidget {
                     ),
                     child: Text(
                       "+${startingWeight - currentWeight} kg",
-                      style: Theme.of(context).textTheme.labelSmall!.copyWith(
+                      style: context.textStyles.labelSmall!.copyWith(
                         color: chipTextColor,
                         fontWeight: FontWeight.w600,
                       ),

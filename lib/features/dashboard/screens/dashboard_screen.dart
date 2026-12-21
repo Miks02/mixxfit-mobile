@@ -24,10 +24,7 @@ class DashboardScreen extends ConsumerWidget {
               IconButton(
                 onPressed: () {},
                 icon: CircleAvatar(
-                  child: Text(
-                    "MN",
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
+                  child: Text("MN", style: context.textStyles.bodyMedium),
                 ),
               ),
             ],

@@ -28,7 +28,7 @@ class CustomDrawer extends ConsumerWidget {
               AppSpacing.lg,
             ),
             child: Image.asset(
-              context.colors.brightness == Brightness.dark
+              context.isDark
                   ? 'assets/images/mixxfit_logo_dark.png'
                   : 'assets/images/mixxfit_logo.png',
               width: 150,
@@ -57,8 +57,9 @@ class CustomDrawer extends ConsumerWidget {
                 ),
                 title: Text(
                   "Logout",
-                  style: Theme.of(context).listTileTheme.titleTextStyle
-                      ?.copyWith(color: context.colors.error),
+                  style: context.listTileTheme.titleTextStyle?.copyWith(
+                    color: context.colors.error,
+                  ),
                 ),
               ),
             ),

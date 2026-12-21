@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mixxfit/shared/theme/theme.dart';
 
 /// Opens [screen] on top of the current one (it gets a back arrow).
 ///
@@ -10,7 +11,7 @@ Future<T?> pushScreen<T>(
   Widget screen, {
   bool fullscreenDialog = false,
 }) {
-  final theme = Theme.of(context);
+  final theme = context.theme;
   return Navigator.of(context).push<T>(
     MaterialPageRoute(
       fullscreenDialog: fullscreenDialog,
