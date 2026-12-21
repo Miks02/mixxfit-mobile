@@ -22,8 +22,8 @@ bool isDisabled(Set<WidgetState> s) => s.contains(WidgetState.disabled);
 bool isSelected(Set<WidgetState> s) => s.contains(WidgetState.selected);
 
 const buttonPadding = EdgeInsets.symmetric(
-  horizontal: AppSpacing.xxl,
-  vertical: AppSpacing.lg,
+  horizontal: AppSpacing.lg,
+  vertical: AppSpacing.md,
 );
 RoundedRectangleBorder get buttonShape =>
     RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sm));
