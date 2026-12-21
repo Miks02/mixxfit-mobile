@@ -6,4 +6,5 @@ abstract final class AppRoutes {
   static const dashboard = '/dashboard';
   static const workouts = '/workouts';
   static const weightTracking = '/weight-tracking';
+  static const addWeight = '/weight-tracking/add';
 }

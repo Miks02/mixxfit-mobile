@@ -1,5 +1,7 @@
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mixxfit/app/router/app_routes.dart';
 import 'package:mixxfit/shared/theme/theme.dart';
 import 'package:mixxfit/shared/widgets/bottom_sheet_item.dart';
 
@@ -58,7 +60,10 @@ class AddBottomSheet extends StatelessWidget {
               accent: app.violet,
               title: "New Weight Entry",
               subtitle: "Keep your progress on track",
-              onTap: () {}, // TODO: log weight
+              onTap: () {
+                context.pop(context);
+                context.push(AppRoutes.addWeight);
+              }, // TODO: log weight
             ),
             BottomSheetItem(
               icon: FontAwesomeIcons.bullseye,
