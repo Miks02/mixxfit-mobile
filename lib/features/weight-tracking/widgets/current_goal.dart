@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mixxfit/features/weight-tracking/models/goal_type.dart';
+import 'package:mixxfit/features/weight-tracking/data/models/goal_type.dart';
 import 'package:mixxfit/shared/theme/theme.dart';
 
 class _ChipColors {
