@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mixxfit/features/weight-tracking/data/goal_status.dart';
+import 'package:mixxfit/features/weight-tracking/data/models/goal_status.dart';
 import 'package:mixxfit/features/weight-tracking/models/goal_type.dart';
 
 part 'goal_item.freezed.dart';
