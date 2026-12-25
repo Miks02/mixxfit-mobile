@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mixxfit/app/network/dio_provider.dart';
 import 'package:mixxfit/app/pagination/cursor_page.dart';
-import 'package:mixxfit/features/weight-tracking/data/models/goal_item.dart';
+import 'package:mixxfit/features/weight-tracking/data/models/last_goal_response.dart';
 import 'package:mixxfit/features/weight-tracking/data/models/weight_entry_item.dart';
 import 'package:mixxfit/features/weight-tracking/data/models/weight_summary_response.dart';
 
@@ -36,12 +36,12 @@ class WeightTrackingRepository {
     );
   }
 
-  Future<GoalItem?> getLastGoal() async {
+  Future<LastGoalResponse> getLastGoal() async {
     final response = await _dio.get<Map<String, dynamic>>(
-      "/weight-tracking/goal/last",
+      "/weight-tracking/goals/last",
     );
 
-    return GoalItem.fromJson(response.data!);
+    return LastGoalResponse.fromJson(response.data!);
   }
 }
 
