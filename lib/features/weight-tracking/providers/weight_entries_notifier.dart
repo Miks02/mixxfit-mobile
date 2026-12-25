@@ -10,6 +10,34 @@ class WeightEntriesNotifier extends AsyncNotifier<CursorPage<WeightEntryItem>> {
   @override
   Future<CursorPage<WeightEntryItem>> build() =>
       _repository.getPagedWeightEntries(null);
+
+  bool _isLoadingMore = false;
+
+  Future<void> loadMore() async {
+    final current = state.asData?.value;
+
+    if (_isLoadingMore || current == null || current.nextCursor == null) {
+      return;
+    }
+
+    try {
+      _isLoadingMore = true;
+      final nextPage = await _repository.getPagedWeightEntries(
+        current.nextCursor,
+      );
+      print("CURRENT CURSOR: ${current.nextCursor}");
+      print("NEXT CURSOR: ${nextPage.nextCursor}");
+
+      state = AsyncData(
+        current.copyWith(
+          items: [...current.items, ...nextPage.items],
+          nextCursor: nextPage.nextCursor,
+        ),
+      );
+    } finally {
+      _isLoadingMore = false;
+    }
+  }
 }
 
 final weightEntriesNotifierProvider =

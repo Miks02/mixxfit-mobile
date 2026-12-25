@@ -6,7 +6,7 @@ import 'package:mixxfit/features/weight-tracking/data/models/last_goal_response.
 import 'package:mixxfit/features/weight-tracking/data/models/weight_entry_item.dart';
 import 'package:mixxfit/features/weight-tracking/data/models/weight_summary_response.dart';
 
-const pageLimit = 50;
+const pageLimit = 20;
 
 class WeightTrackingRepository {
   final Dio _dio;
@@ -27,7 +27,7 @@ class WeightTrackingRepository {
   ) async {
     final response = await _dio.get<Map<String, dynamic>>(
       "/weight-tracking/entries/history",
-      queryParameters: {'limit': pageLimit, 'nextCursor': cursor},
+      queryParameters: {'limit': pageLimit, 'cursor': cursor},
     );
 
     return CursorPage.fromJson(

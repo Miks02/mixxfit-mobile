@@ -6,22 +6,38 @@ import 'package:mixxfit/features/weight-tracking/widgets/weight_card.dart';
 import 'package:mixxfit/shared/theme/theme.dart';
 import 'package:mixxfit/shared/widgets/section_header.dart';
 
-typedef WeightEntry = ({DateTime date, double weight});
-
-class WeightHistory extends ConsumerWidget {
+class WeightHistory extends ConsumerStatefulWidget {
   const new({super.key});
 
-  // static final entries = <WeightEntry>[
-  //   (date: DateTime(2026, 12, 21), weight: 92.0),
-  //   (date: DateTime(2026, 12, 18), weight: 92.4),
-  //   (date: DateTime(2026, 12, 15), weight: 92.2),
-  //   (date: DateTime(2026, 12, 12), weight: 93.1),
-  //   (date: DateTime(2026, 12, 9), weight: 93.8),
-  //   (date: DateTime(2026, 12, 6), weight: 95.0),
-  // ];
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() {
+    return _WeightHistoryState();
+  }
+}
+
+class _WeightHistoryState extends ConsumerState<WeightHistory> {
+  final _scrollController = ScrollController();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_onScroll);
+  }
+
+  Future<void> _onScroll() async {
+    if (_scrollController.position.extentAfter < 200) {
+      await ref.read(weightEntriesNotifierProvider.notifier).loadMore();
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final entries = ref.watch(weightEntriesNotifierProvider);
 
     return SliverToBoxAdapter(
@@ -51,6 +67,7 @@ class WeightHistory extends ConsumerWidget {
                             ),
                           )
                         : ListView.builder(
+                            controller: _scrollController,
                             itemCount: page.items.length,
                             padding: EdgeInsets.zero,
                             itemBuilder: (_, index) {
