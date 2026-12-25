@@ -23,12 +23,7 @@ class WeightTrackingScreen extends StatelessWidget {
               ),
             ],
           ),
-          const CurrentGoal(
-            currentWeight: 92,
-            targetWeight: 82,
-            startingWeight: 95,
-            goalType: GoalType.gain,
-          ),
+          const CurrentGoal(),
           const WeightHistory(),
         ],
       ),
