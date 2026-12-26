@@ -1,6 +1,5 @@
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mixxfit/features/weight-tracking/data/models/goal_type.dart';
 import 'package:mixxfit/features/weight-tracking/widgets/current_goal.dart';
 import 'package:mixxfit/features/weight-tracking/widgets/weight_history.dart';
 import 'package:mixxfit/shared/widgets/custom_app_bar.dart';
